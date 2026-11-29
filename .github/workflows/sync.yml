@@ -1,0 +1,39 @@
+name: Sync listings from Sheet
+
+on:
+  schedule:
+    - cron: "17 */6 * * *" # every 6 hours (UTC), off the top of the hour
+  workflow_dispatch: # "Run workflow" button for an immediate refresh
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-listings
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-slim # 1 vCPU container: the cheapest GitHub-hosted runner
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24 # runs TypeScript directly, no build step
+
+      - name: Pull the Sheet into data/
+        run: node scripts/sheet-sync.ts
+
+      - name: Commit if anything changed
+        run: |
+          if [ -z "$(git status --porcelain data/)" ]; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit -m "Refresh listings from Sheet"
+          git push
