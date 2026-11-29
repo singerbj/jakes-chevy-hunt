@@ -274,7 +274,8 @@ footer { margin-top:clamp(56px,8vw,96px); }
     $('s-cheap').textContent = cheap ? usd(cheap.price) : '—';
     $('s-cheap-name').textContent = cheap ? short(cheap) + (cheap.location ? ' · ' + cheap.location : '') : ' ';
     $('s-gap').textContent = top ? usd(top.valueGap) : '—';
-    $('s-ship').textContent = H.shippingLow == null ? '—' : H.shippingHigh && H.shippingHigh !== H.shippingLow ? usd(H.shippingLow) + '–' + usd(H.shippingHigh).replace('$', '') : usd(H.shippingLow);
+    const k = (v) => v >= 1000 ? '$' + d3.format('.2~f')(v / 1000) + 'K' : usd(v);
+    $('s-ship').textContent = H.shippingLow == null ? '—' : H.shippingHigh && H.shippingHigh !== H.shippingLow ? k(H.shippingLow) + '–' + k(H.shippingHigh).replace('$', '') : k(H.shippingLow);
 
     const hero = top || L[0];
     if (hero && photoUrl(hero.photo)) $('hero-bg').style.backgroundImage = `url("${hero.photo}")`;
