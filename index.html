@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jake's Chevy Hunt</title>
+<meta name="description" content="A live board of classic Chevy trucks for sale, ranked by how far under fair value they land.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a sharp, streamlined buyer's guide for one friend.
+   IDEA: a classic-truck auction catalog — one hero lot, then the rest of the lot.
+   PICTURE: Top Pick spotlight, then a deal ladder on one dollar axis.
+   COLOUR and TYPE: asphalt hero, Omaha Orange accent, Tartan Turquoise for value; Barlow Condensed + Inter.
+   LAYOUT: hero strip → spotlight → ladder → searchable card grid. */
+:root { color-scheme:light dark;
+  --bg:light-dark(#f6f4f0,#0f1012); --panel:light-dark(#ffffff,#17191c); --ink:light-dark(#16171a,#f1eee8); --mut:light-dark(#646058,#a29d93);
+  --line:light-dark(#e4e0d8,#2a2d32); --grid:light-dark(#ece8e1,#23262b); --or:#ef7b2d; --tl:#2a9d96; --bad:#d0453a;
+  --disp:"Barlow Condensed", "Arial Narrow", sans-serif; --sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif; }
+* { box-sizing:border-box; min-width:0; }
+html { scroll-padding-top:24px; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 var(--sans); overflow-x:clip; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1200px; margin:0 auto; padding:clamp(16px,3vw,32px) max(4vw,16px) 56px; }
+a { color:inherit; }
+.num { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.sk { display:inline-block; min-width:3.2em; height:.8em; border-radius:6px; background:rgba(255,255,255,.12); animation:pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity:.45; } }
+
+/* hero */
+.hero { position:relative; overflow:hidden; border-radius:20px; color:#f3efe8; padding:clamp(24px,4.5vw,48px);
+  background:radial-gradient(110% 140% at 100% 0%, rgba(239,123,45,.30) 0%, transparent 45%), linear-gradient(160deg,#16181b 0%,#24272c 100%); }
+.hero::after { content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background:linear-gradient(90deg,var(--or),var(--tl)); }
+.eyebrow { display:flex; align-items:center; gap:9px; margin:0 0 12px; font-size:13px; color:#aaa497; }
+.dot { width:8px; height:8px; border-radius:50%; background:#3ecf8e; box-shadow:0 0 0 4px rgba(62,207,142,.18); flex:none; }
+h1 { font-family:var(--disp); font-weight:700; font-size:clamp(44px,8vw,76px); line-height:.92; margin:0; letter-spacing:-.01em; text-wrap:balance; }
+.lede { margin:14px 0 0; max-width:60ch; font-size:17px; line-height:1.5; color:#d8d2c7; }
+.lede b { color:#fff; font-weight:600; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr)); margin:clamp(22px,3.5vw,36px) 0 0; border-top:1px solid rgba(255,255,255,.1); }
+.stat { padding:18px 18px 2px 0; }
+.stat + .stat { padding-left:18px; border-left:1px solid rgba(255,255,255,.1); }
+.stat dt { font-size:12px; color:#aaa497; margin-bottom:6px; }
+.stat dd { margin:0; font-family:var(--disp); font-weight:600; font-size:36px; line-height:1; color:#fff; }
+.stat dd.hot { color:var(--or); }
+.stat small { display:block; font-size:12px; color:#aaa497; margin-top:7px; line-height:1.35; }
+@media (max-width:600px) { .stat + .stat { border-left:0; padding-left:0; } .stat { border-bottom:1px solid rgba(255,255,255,.08); padding-bottom:14px; } }
+
+/* sections */
+section { margin-top:clamp(32px,5vw,56px); }
+.head { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:14px; margin-bottom:18px; }
+h2 { font-family:var(--disp); font-weight:700; font-size:32px; line-height:1; margin:0; }
+.sub { margin:7px 0 0; color:var(--mut); font-size:15px; max-width:62ch; }
+.panel { border:1px solid var(--line); border-radius:18px; background:var(--panel); padding:clamp(14px,2.5vw,24px); }
+
+/* spotlight */
+.spot { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); border:1px solid var(--line); border-radius:20px; overflow:hidden; background:var(--panel); min-height:340px; }
+@media (max-width:760px) { .spot { grid-template-columns:1fr; } }
+.spot-photo { position:relative; background:#1d1f22; min-height:260px; }
+.spot-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.tag { position:absolute; left:14px; top:14px; background:var(--or); color:#16120e; font-family:var(--disp); font-weight:700; font-size:15px; letter-spacing:.02em; padding:4px 12px; border-radius:999px; }
+.spot-body { padding:clamp(20px,3vw,32px); display:flex; flex-direction:column; gap:16px; }
+.spot-name { font-family:var(--disp); font-weight:700; font-size:clamp(32px,4vw,44px); line-height:1; margin:0; }
+.meta { margin:6px 0 0; font-size:14px; color:var(--mut); }
+.price-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.price { font-family:var(--disp); font-weight:600; font-size:48px; line-height:1; margin-right:4px; }
+.pill { font-size:12px; font-weight:600; padding:3px 10px; border-radius:999px; border:1px solid var(--line); color:var(--mut); white-space:nowrap; }
+.pill.runs { color:#1f8a5b; border-color:currentColor; }
+.pill.needs-work { color:#b7791f; border-color:currentColor; }
+.pill.project { color:var(--bad); border-color:currentColor; }
+.math { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+.math div { background:var(--panel); padding:11px 13px; }
+.math span { display:block; font-size:12px; color:var(--mut); }
+.math strong { display:block; font-size:18px; font-weight:600; margin-top:2px; }
+.notes { margin:0; font-size:14px; line-height:1.6; color:var(--mut); }
+.notes b { color:var(--tl); }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:0 18px; border-radius:10px; font-weight:600; font-size:14px; text-decoration:none; background:var(--ink); color:var(--bg); }
+.btn.ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
+.btn:hover { opacity:.9; }
+.btn:focus-visible, .seg button:focus-visible, .search input:focus-visible { outline:2px solid var(--or); outline-offset:2px; }
+
+/* ladder */
+.fig { position:relative; min-height:180px; }
+.fig svg { display:block; width:100%; overflow:visible; }
+.legend { display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:14px; font-size:13px; color:var(--mut); }
+.legend span { display:inline-flex; align-items:center; gap:7px; }
+.sw { width:10px; height:10px; border-radius:50%; flex:none; }
+.sw.bar { width:20px; height:8px; border-radius:4px; }
+.sw.band { width:20px; height:12px; border-radius:3px; opacity:.3; }
+.tip { position:absolute; pointer-events:none; z-index:5; background:var(--panel); border:1px solid var(--line); box-shadow:0 8px 30px rgba(0,0,0,.18); border-radius:10px; padding:10px 12px; font-size:13px; line-height:1.5; width:220px; }
+.tip b { display:block; margin-bottom:4px; }
+.tip div { display:flex; justify-content:space-between; gap:12px; }
+.tip div span:last-child { font-variant-numeric:tabular-nums; font-weight:600; }
+
+/* grid */
+.tools { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.search { position:relative; flex:1 1 230px; max-width:320px; }
+.search input { width:100%; min-height:44px; padding:0 14px 0 40px; border-radius:10px; border:1px solid var(--line); background:var(--panel); color:var(--ink); font:inherit; font-size:16px; }
+.search svg { position:absolute; left:13px; top:50%; transform:translateY(-50%); width:16px; height:16px; color:var(--mut); pointer-events:none; }
+.seg { display:inline-flex; padding:3px; border-radius:10px; background:var(--panel); border:1px solid var(--line); flex-wrap:wrap; }
+.seg button { min-height:38px; padding:0 13px; border:0; border-radius:7px; background:transparent; color:var(--mut); font:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+.seg button[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
+.count { font-size:13px; color:var(--mut); margin:-4px 0 14px; }
+.count:empty { display:none; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr)); gap:18px; }
+.card { display:flex; flex-direction:column; border:1px solid var(--line); border-radius:16px; overflow:hidden; background:var(--panel); }
+.card-photo { position:relative; aspect-ratio:16/10; background:#1d1f22; }
+.card-photo img { width:100%; height:100%; object-fit:cover; display:block; }
+.chip { position:absolute; left:10px; bottom:10px; background:rgba(15,15,15,.82); color:#fff; backdrop-filter:blur(6px); font-family:var(--disp); font-weight:600; font-size:23px; line-height:1; padding:6px 10px; border-radius:8px; }
+.chip small { font-family:var(--sans); font-size:11px; font-weight:700; color:#7fd8d2; margin-left:6px; vertical-align:3px; }
+.card .tag { font-size:13px; padding:3px 10px; left:10px; top:10px; }
+.card-body { padding:15px 16px 16px; display:flex; flex-direction:column; gap:13px; flex:1; }
+.card-name { font-family:var(--disp); font-weight:700; font-size:25px; line-height:1; margin:0 0 7px; }
+.specs { display:flex; flex-wrap:wrap; font-size:13px; color:var(--mut); margin:0; padding:0; list-style:none; }
+.specs li + li::before { content:"·"; margin:0 8px; }
+.meter { display:flex; flex-direction:column; gap:7px; }
+.meter-top, .meter-foot { display:flex; justify-content:space-between; gap:8px; }
+.meter-top { font-size:13px; }
+.meter-top b { color:var(--tl); }
+.meter-top b.bad { color:var(--bad); }
+.meter-foot { font-size:12px; color:var(--mut); }
+.track { position:relative; height:10px; border-radius:5px; background:var(--grid); }
+.track i { position:absolute; top:0; bottom:0; border-radius:5px; }
+.track .band { background:var(--tl); opacity:.35; }
+.track .fill { left:0; background:var(--or); }
+.card .btn { margin-top:auto; width:100%; }
+.empty { padding:34px; text-align:center; color:var(--mut); border:1px dashed var(--line); border-radius:16px; margin:0; }
+footer { margin-top:clamp(32px,5vw,48px); padding-top:18px; border-top:1px solid var(--line); font-size:13px; color:var(--mut); }
+@media (prefers-reduced-motion: no-preference) {
+  .card { transition:transform .25s ease, box-shadow .25s ease; }
+  .card:hover { transform:translateY(-3px); box-shadow:0 12px 32px rgba(0,0,0,.12); }
+}
+@media (prefers-reduced-motion: reduce) { .sk { animation:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow"><span class="dot"></span><span>Live board · refreshes every 6 hours</span></p>
+    <h1>Jake's Chevy Hunt</h1>
+    <p class="lede" id="lede"><span class="sk" style="width:22em"></span></p>
+    <dl class="stats">
+      <div class="stat"><dt>Trucks found</dt><dd class="num" id="s-count"><span class="sk"></span></dd><small id="s-area">&nbsp;</small></div>
+      <div class="stat"><dt>Cheapest ask</dt><dd class="num" id="s-cheap"><span class="sk"></span></dd><small id="s-cheap-name">&nbsp;</small></div>
+      <div class="stat"><dt>Best value gap</dt><dd class="num hot" id="s-gap"><span class="sk"></span></dd><small>All-in cost under Hagerty fair value</small></div>
+      <div class="stat"><dt>Est. shipping</dt><dd class="num" id="s-ship"><span class="sk"></span></dd><small>Estimated, already in all-in</small></div>
+    </dl>
+  </header>
+
+  <section id="top-pick">
+    <div class="head"><div><h2>Top pick</h2><p class="sub">The truck that lands furthest under fair value once shipping and fixes are counted.</p></div></div>
+    <div id="spot"></div>
+  </section>
+
+  <section id="deal-ladder">
+    <div class="head"><div><h2>How the deals stack up</h2><p class="sub">Each row runs from the opening offer to the asking price. The orange bar is the all-in cost; the shaded band is Hagerty fair value. More daylight between them means a better deal.</p></div></div>
+    <div class="panel">
+      <div class="fig" id="ladder"></div>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--tl)"></i>Opening offer</span>
+        <span><i class="sw" style="background:var(--ink)"></i>Asking price</span>
+        <span><i class="sw bar" style="background:var(--or)"></i>All-in cost</span>
+        <span><i class="sw band" style="background:var(--tl)"></i>Hagerty fair value</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="all-trucks">
+    <div class="head">
+      <div><h2>All trucks</h2><p class="sub">Every Chevy on the board.</p></div>
+      <div class="tools">
+        <label class="search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>
+          <input type="search" id="q" placeholder="Search model, city, engine…" aria-label="Search trucks" autocomplete="off"></label>
+        <div class="seg" role="group" aria-label="Sort trucks">
+          <button type="button" data-sort="gap" aria-pressed="true">Best deal</button>
+          <button type="button" data-sort="price" aria-pressed="false">Price</button>
+          <button type="button" data-sort="miles" aria-pressed="false">Miles</button>
+          <button type="button" data-sort="new" aria-pressed="false">Newest</button>
+        </div>
+      </div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="cards"></div>
+  </section>
+
+  <footer>Prices and value estimates come from the posted listings. "All-in" adds estimated shipping and known fixes; Hagerty values are for #4 "Fair" condition. Confirm everything with the seller before making an offer.</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const usd = (v) => v == null ? '—' : '$' + d3.format(',')(Math.round(v));
+  const kfmt = (v) => '$' + d3.format('~s')(v).replace('k', 'K');
+  const rng = (a, b) => a != null && b != null && a !== b ? usd(a) + '–' + usd(b) : usd(b ?? a);
+  const safeUrl = (u) => typeof u === 'string' && /^https:\/\//.test(u) ? u : null;
+  const photoUrl = (u) => typeof u === 'string' && /^data\/photos\/[\w.-]+$/.test(u) ? u : null;
+  const short = (r) => [r.year, r.model, r.trim].filter(Boolean).join(' ');
+  const condLabel = { 'runs': 'Runs & drives', 'needs-work': 'Needs work', 'project': 'Project' };
+  const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const link = (cls, text, href) => { const a = mk('a', cls, text); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
+  const img = (src, alt, lazy) => { const i = document.createElement('img'); i.src = src; i.alt = alt; if (lazy) i.loading = 'lazy'; return i; };
+
+  let L = [], H = {}, query = '', sort = 'gap';
+  const sorters = {
+    gap: (a, b) => (b.valueGap ?? -1e9) - (a.valueGap ?? -1e9),
+    price: (a, b) => (a.price ?? 1e12) - (b.price ?? 1e12),
+    miles: (a, b) => (a.miles ?? 1e12) - (b.miles ?? 1e12),
+    new: (a, b) => String(b.postedAt).localeCompare(String(a.postedAt)),
+  };
+  const hay = (r) => [r.year, r.model, r.trim, r.title, r.location, r.engine, r.transmission, r.details, r.titleStatus, condLabel[r.condition], r.obo ? 'obo' : '']
+    .filter(Boolean).join(' ').toLowerCase();
+  const matches = (r) => { const q = query.trim().toLowerCase(); return !q || q.split(/\s+/).every((w) => hay(r).includes(w)); };
+  const best = () => L.filter((r) => r.valueGap != null).sort(sorters.gap)[0] || null;
+
+  function renderHero() {
+    const b = (t) => mk('b', null, t);
+    const top = best();
+    const cheap = L.filter((r) => r.price != null).sort(sorters.price)[0];
+    const lede = $('lede');
+    if (!L.length) { lede.textContent = 'Nothing on the board yet. New finds appear here automatically.'; }
+    else {
+      lede.replaceChildren(b(L.length + (L.length === 1 ? ' classic Chevy' : ' classic Chevys')), ' on the board' + (H.searchArea ? ' around ' + H.searchArea : '') + '. ');
+      if (top) lede.append('The ', b(short(top)), ' leads, about ', b(usd(top.valueGap)), ' under fair value all-in.');
+    }
+    $('s-count').textContent = String(L.length);
+    $('s-area').textContent = H.searchArea ? H.searchArea + ' area' : ' ';
+    $('s-cheap').textContent = cheap ? usd(cheap.price) : '—';
+    $('s-cheap-name').textContent = cheap ? short(cheap) + (cheap.location ? ' · ' + cheap.location : '') : ' ';
+    $('s-gap').textContent = top ? usd(top.valueGap) : '—';
+    $('s-ship').textContent = H.shippingLow == null ? '—' : H.shippingHigh && H.shippingHigh !== H.shippingLow ? usd(H.shippingLow) + '–' + usd(H.shippingHigh) : usd(H.shippingLow);
+  }
+
+  function renderSpot() {
+    const box = $('spot'), r = best() || L[0];
+    if (!r) { box.replaceChildren(mk('p', 'empty', 'No trucks yet.')); return; }
+    const card = mk('article', 'spot');
+    const ph = mk('div', 'spot-photo');
+    if (photoUrl(r.photo)) ph.append(img(r.photo, 'Photo of the ' + short(r)));
+    ph.append(mk('span', 'tag', 'Top pick'));
+    const body = mk('div', 'spot-body');
+    const head = mk('div');
+    head.append(mk('h3', 'spot-name', short(r) || r.title), mk('p', 'meta', [r.location, r.miles != null ? d3.format(',')(r.miles) + ' mi' : null, r.engine, r.transmission].filter(Boolean).join(' · ')));
+    const pr = mk('div', 'price-row');
+    pr.append(mk('span', 'price num', usd(r.price)));
+    if (r.obo) pr.append(mk('span', 'pill', 'OBO'));
+    if (r.condition) pr.append(mk('span', 'pill ' + r.condition, condLabel[r.condition] || r.condition));
+    if (r.titleStatus) pr.append(mk('span', 'pill', r.titleStatus));
+    const math = mk('div', 'math');
+    [['Open at', usd(r.suggestedOffer)], ['All-in', rng(r.allInLow, r.allInHigh)], ['Hagerty fair', rng(r.hagertyLow, r.hagertyHigh)]]
+      .forEach(([k, v]) => { const c = mk('div'); c.append(mk('span', null, k), mk('strong', 'num', v)); math.append(c); });
+    body.append(head, pr, math);
+    const notes = mk('p', 'notes');
+    if (r.valueGap != null && r.valueGap >= 0) notes.append(mk('b', 'num', usd(r.valueGap)), ' under fair value all-in. ');
+    if (r.details) notes.append(r.details);
+    if (notes.childNodes.length) body.append(notes);
+    const u = safeUrl(r.link);
+    if (u) { const a = link('btn', 'View listing ↗', u); a.style.alignSelf = 'flex-start'; body.append(a); }
+    card.append(ph, body);
+    box.replaceChildren(card);
+  }
+
+  function renderLadder() {
+    const fig = $('ladder');
+    const rows = L.filter((r) => r.price != null && matches(r)).sort(sorters.gap);
+    fig.replaceChildren();
+    if (!rows.length) { fig.append(mk('p', 'empty', query.trim() ? 'No trucks match your search.' : 'No priced trucks yet.')); return; }
+    const W = fig.clientWidth || 640, narrow = W < 560;
+    const rowH = narrow ? 66 : 56, labelW = narrow ? 0 : Math.min(190, W * 0.28);
+    const m = { t: 6, r: 14, b: 28, l: narrow ? 4 : labelW + 12 };
+    const Ht = m.t + m.b + rows.length * rowH;
+    const vals = rows.flatMap((r) => [r.price, r.suggestedOffer, r.allInLow, r.allInHigh, r.hagertyLow, r.hagertyHigh]).filter((v) => v != null);
+    const x = d3.scaleLinear().domain([Math.max(0, d3.min(vals) * 0.8), d3.max(vals) * 1.05]).nice().range([m.l, W - m.r]);
+    const ticks = x.ticks(narrow ? 4 : 6);
+    const svg = d3.select(fig).append('svg').attr('height', Ht).attr('viewBox', `0 0 ${W} ${Ht}`)
+      .attr('role', 'img').attr('aria-label', 'Per truck: opening offer, asking price, all-in cost and Hagerty fair value, in dollars.');
+    svg.append('g').selectAll('line').data(ticks).join('line')
+      .attr('x1', (d) => x(d)).attr('x2', (d) => x(d)).attr('y1', m.t).attr('y2', Ht - m.b).style('stroke', 'var(--grid)');
+    svg.append('g').selectAll('text').data(ticks).join('text')
+      .attr('x', (d) => x(d)).attr('y', Ht - 8).attr('text-anchor', 'middle').style('fill', 'var(--mut)').style('font-size', '12px').text(kfmt);
+    const tip = mk('div', 'tip'); tip.hidden = true; fig.append(tip);
+    const g = svg.selectAll('g.r').data(rows).join('g').attr('class', 'r').attr('transform', (d, i) => `translate(0,${m.t + i * rowH})`);
+    const cy = narrow ? rowH * 0.64 : rowH / 2;
+    g.append('rect').attr('width', W).attr('height', rowH).attr('fill', 'transparent');
+    g.append('text').attr('x', narrow ? m.l : m.l - 14).attr('y', narrow ? 16 : cy + 5).attr('text-anchor', narrow ? 'start' : 'end')
+      .style('font-size', '14px').style('font-weight', '600').style('fill', 'var(--ink)').text((d) => short(d));
+    g.filter((d) => d.hagertyLow != null).append('rect')
+      .attr('x', (d) => x(d.hagertyLow)).attr('width', (d) => Math.max(8, x(d.hagertyHigh ?? d.hagertyLow) - x(d.hagertyLow)))
+      .attr('y', cy - 13).attr('height', 26).attr('rx', 6).style('fill', 'var(--tl)').style('opacity', 0.25);
+    const ends = (d) => [d.suggestedOffer, d.price].filter((v) => v != null);
+    g.append('line').attr('x1', (d) => x(d3.min(ends(d)))).attr('x2', (d) => x(d3.max(ends(d)))).attr('y1', cy).attr('y2', cy)
+      .style('stroke', 'var(--mut)').style('stroke-width', 2).style('opacity', 0.6);
+    g.filter((d) => d.allInLow != null).append('rect')
+      .attr('x', (d) => x(d.allInLow) - 3).attr('width', (d) => Math.max(6, x(d.allInHigh ?? d.allInLow) - x(d.allInLow) + 6))
+      .attr('y', cy - 5).attr('height', 10).attr('rx', 5).style('fill', 'var(--or)');
+    g.filter((d) => d.suggestedOffer != null).append('circle').attr('cx', (d) => x(d.suggestedOffer)).attr('cy', cy).attr('r', 6)
+      .style('fill', 'var(--tl)').style('stroke', 'var(--panel)').style('stroke-width', 2);
+    g.append('circle').attr('cx', (d) => x(d.price)).attr('cy', cy).attr('r', 6).style('fill', 'var(--ink)').style('stroke', 'var(--panel)').style('stroke-width', 2);
+    g.on('pointermove', (ev, d) => {
+      tip.replaceChildren(mk('b', null, short(d) + (d.location ? ' · ' + d.location : '')));
+      [['Asking', usd(d.price) + (d.obo ? ' OBO' : '')], ['Open at', usd(d.suggestedOffer)], ['All-in', rng(d.allInLow, d.allInHigh)],
+       ['Hagerty fair', rng(d.hagertyLow, d.hagertyHigh)], ['Under fair', usd(d.valueGap)]]
+        .forEach(([k, v]) => { const r = mk('div'); r.append(mk('span', null, k), mk('span', null, v)); tip.append(r); });
+      tip.hidden = false;
+      const [px, py] = d3.pointer(ev, fig);
+      tip.style.left = Math.max(0, Math.min(px + 14, fig.clientWidth - 224)) + 'px';
+      tip.style.top = (py + 16) + 'px';
+    }).on('pointerleave', () => { tip.hidden = true; });
+  }
+
+  function renderCards() {
+    const grid = $('cards');
+    grid.replaceChildren();
+    const q = query.trim();
+    $('count').textContent = q ? `${L.filter(matches).length} of ${L.length} trucks match “${q}”` : '';
+    if (!L.length) { grid.append(mk('p', 'empty', 'No trucks yet. New finds appear here automatically.')); return; }
+    const shown = L.filter(matches).sort(sorters[sort]);
+    if (!shown.length) { grid.append(mk('p', 'empty', `No trucks match “${q}”.`)); return; }
+    const top = best();
+    const maxV = d3.max(L, (r) => Math.max(r.hagertyHigh ?? 0, r.allInHigh ?? 0, r.price ?? 0)) * 1.05 || 1;
+    for (const r of shown) {
+      const c = mk('article', 'card');
+      const ph = mk('div', 'card-photo');
+      if (photoUrl(r.photo)) ph.append(img(r.photo, 'Photo of the ' + short(r), true));
+      if (top && r.id === top.id) ph.append(mk('span', 'tag', 'Top pick'));
+      const chip = mk('span', 'chip num', usd(r.price));
+      if (r.obo) chip.append(mk('small', null, 'OBO'));
+      ph.append(chip);
+      const b = mk('div', 'card-body');
+      const t = mk('div');
+      t.append(mk('h3', 'card-name', short(r) || r.title));
+      const specs = mk('ul', 'specs');
+      [r.location, r.miles != null ? d3.format(',')(r.miles) + ' mi' : null, r.engine, r.transmission, condLabel[r.condition]]
+        .filter(Boolean).forEach((s) => specs.append(mk('li', null, s)));
+      t.append(specs);
+      b.append(t);
+      if (r.allInHigh != null && r.hagertyLow != null) {
+        const gap = r.valueGap ?? 0;
+        const mt = mk('div', 'meter');
+        const top1 = mk('div', 'meter-top');
+        top1.append(mk('span', 'num', 'Open at ' + usd(r.suggestedOffer)), mk('b', 'num' + (gap < 0 ? ' bad' : ''), usd(Math.abs(gap)) + (gap >= 0 ? ' under fair' : ' over fair')));
+        const tr = mk('div', 'track');
+        const band = mk('i', 'band'); band.style.left = (r.hagertyLow / maxV * 100) + '%'; band.style.width = Math.max(1.5, ((r.hagertyHigh ?? r.hagertyLow) - r.hagertyLow) / maxV * 100) + '%';
+        const fill = mk('i', 'fill'); fill.style.width = (r.allInHigh / maxV * 100) + '%';
+        tr.append(band, fill);
+        const ft = mk('div', 'meter-foot');
+        ft.append(mk('span', 'num', 'All-in ' + rng(r.allInLow, r.allInHigh)), mk('span', 'num', 'Fair ' + rng(r.hagertyLow, r.hagertyHigh)));
+        mt.append(top1, tr, ft);
+        b.append(mt);
+      }
+      const u = safeUrl(r.link);
+      if (u) b.append(link('btn ghost', 'View listing ↗', u));
+      c.append(ph, b);
+      grid.append(c);
+    }
+  }
+
+  $('q').addEventListener('input', (e) => { query = e.target.value; renderCards(); renderLadder(); });
+  const segs = document.querySelectorAll('.seg button');
+  for (const btn of segs) btn.addEventListener('click', () => {
+    sort = btn.dataset.sort;
+    for (const o of segs) o.setAttribute('aria-pressed', String(o === btn));
+    renderCards();
+  });
+  let lastW = 0;
+  new ResizeObserver(() => { const w = $('ladder').clientWidth; if (w !== lastW && L.length) { lastW = w; renderLadder(); } }).observe($('ladder'));
+
+  const bust = '?t=' + Date.now();
+  Promise.all([fetch('data/listings.json' + bust).then((r) => r.json()), fetch('data/hunt.json' + bust).then((r) => r.json()).catch(() => ({}))])
+    .then(([listings, hunt]) => { L = Array.isArray(listings) ? listings : []; H = hunt || {}; renderHero(); renderSpot(); renderLadder(); renderCards(); })
+    .catch(() => {
+      $('lede').textContent = 'The listings didn’t load. Try refreshing in a minute.';
+      for (const id of ['s-count', 's-cheap', 's-gap', 's-ship']) $(id).textContent = '—';
+      $('spot').replaceChildren(mk('p', 'empty', 'Couldn’t load the listings.'));
+    });
+}
+</script>
+</body>
+</html>
