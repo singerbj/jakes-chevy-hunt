@@ -31,17 +31,17 @@ a { color:inherit; }
 .hazard { height:14px; background:repeating-linear-gradient(-45deg, var(--or) 0 18px, #0b0b0c 18px 36px); }
 
 /* ---------- hero */
-.hero { position:relative; min-height:min(92vh, 860px); display:flex; flex-direction:column; justify-content:flex-end; isolation:isolate; overflow:hidden; background:#000; }
-.hero-bg { position:absolute; inset:0; z-index:-2; background-size:cover; background-position:center 60%; filter:grayscale(.35) contrast(1.15) brightness(.75); transform:scale(1.06); }
-.hero::after { content:""; position:absolute; inset:0; z-index:-1;
-  background:linear-gradient(180deg, rgba(11,11,12,.55) 0%, rgba(11,11,12,.15) 30%, rgba(11,11,12,.75) 68%, #0b0b0c 100%),
-             linear-gradient(90deg, rgba(11,11,12,.85) 0%, rgba(11,11,12,0) 60%); }
+.hero { position:relative; display:flex; flex-direction:column; justify-content:flex-end; isolation:isolate; overflow:hidden;
+  background:radial-gradient(70% 90% at 88% 10%, rgba(255,106,26,.22) 0%, transparent 60%),
+             radial-gradient(60% 70% at 0% 100%, rgba(39,194,180,.10) 0%, transparent 60%), #0b0b0c; }
+.hero::after { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.5;
+  background:repeating-linear-gradient(-45deg, rgba(255,255,255,.025) 0 2px, transparent 2px 22px); }
 .topbar { position:absolute; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:18px max(4vw,16px); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#d9d2c6; }
 .live { display:inline-flex; align-items:center; gap:8px; }
 .live i { width:8px; height:8px; border-radius:50%; background:#ff3b30; box-shadow:0 0 0 0 rgba(255,59,48,.6); }
 @media (prefers-reduced-motion:no-preference) { .live i { animation:ping 1.6s infinite; } }
 @keyframes ping { 70% { box-shadow:0 0 0 10px rgba(255,59,48,0); } 100% { box-shadow:0 0 0 0 rgba(255,59,48,0); } }
-.hero-inner { padding-top:110px; padding-bottom:clamp(28px,4vw,44px); }
+.hero-inner { padding-top:96px; padding-bottom:clamp(28px,4vw,44px); }
 .kicker { display:inline-block; font-family:var(--disp); font-weight:800; font-size:clamp(18px,2.2vw,24px); letter-spacing:.06em; text-transform:uppercase; color:#0b0b0c; background:var(--or); padding:2px 12px 0; transform:skew(-8deg); margin-bottom:14px; }
 h1 { margin:0; font-family:var(--disp); font-weight:900; text-transform:uppercase; line-height:.82; letter-spacing:-.01em; font-size:clamp(64px,13vw,184px); text-wrap:balance; }
 h1 .o { color:var(--or); -webkit-text-stroke:0; }
@@ -168,7 +168,6 @@ footer { margin-top:clamp(56px,8vw,96px); }
 </head>
 <body>
 <header class="hero">
-  <div class="hero-bg" id="hero-bg"></div>
   <div class="topbar"><span class="live"><i></i>Live board</span><span>Refreshed every 6 hours</span></div>
   <div class="wrap hero-inner">
     <span class="kicker">Classic trucks · for sale now</span>
@@ -277,8 +276,6 @@ footer { margin-top:clamp(56px,8vw,96px); }
     const k = (v) => v >= 1000 ? '$' + d3.format('.2~f')(v / 1000) + 'K' : usd(v);
     $('s-ship').textContent = H.shippingLow == null ? '—' : H.shippingHigh && H.shippingHigh !== H.shippingLow ? k(H.shippingLow) + '–' + k(H.shippingHigh).replace('$', '') : k(H.shippingLow);
 
-    const hero = top || L[0];
-    if (hero && photoUrl(hero.photo)) $('hero-bg').style.backgroundImage = `url("${hero.photo}")`;
     const pick = $('pick');
     if (!top) { pick.hidden = true; return; }
     pick.replaceChildren(
