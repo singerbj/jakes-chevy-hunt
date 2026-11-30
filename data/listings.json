@@ -76,5 +76,31 @@
   "valueGap": 2900,
   "obo": true,
   "photo": "data/photos/1576635467305193593.jpg"
+ },
+ {
+  "id": "1452307993207418",
+  "postedAt": "2026-11-30T14:06:42Z",
+  "model": "C/K pickup (listed 'Otro')",
+  "trim": null,
+  "title": "1966 Chevrolet C/K pickup — $5,500 — Taylorsville, UT",
+  "location": "Taylorsville, UT",
+  "engine": null,
+  "transmission": "automatic",
+  "condition": "needs-work",
+  "titleStatus": null,
+  "details": "1966 Chevrolet long-bed pickup (model listed as 'Otro' — likely C10/C20, verify with seller), 153K mi, automatic, red/red. Seller Mariella Muñoz, 13-yr, 4.8★ (19) — same seller as the $6,500 '66 C-10 already tracked. Engine and running condition not stated in the listing — verify before pursuing. $5,500 OBO; all-in $6,500–$7,000 vs Hagerty #4 Fair $10,600.",
+  "link": "https://www.facebook.com/marketplace/item/1452307993207418",
+  "source": "facebook.com",
+  "year": 1966,
+  "price": 5500,
+  "miles": 153000,
+  "allInLow": 6500,
+  "allInHigh": 7000,
+  "hagertyLow": 10600,
+  "hagertyHigh": 10600,
+  "suggestedOffer": 5000,
+  "valueGap": 3600,
+  "obo": true,
+  "photo": null
  }
 ]
