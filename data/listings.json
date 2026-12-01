@@ -102,5 +102,31 @@
   "valueGap": 3600,
   "obo": true,
   "photo": null
+ },
+ {
+  "id": "1107723535623362",
+  "postedAt": "2026-12-01T00:05:16Z",
+  "model": "K20",
+  "trim": null,
+  "title": "1964 K20 — $6000 — Clearfield, UT",
+  "location": "Clearfield, UT",
+  "engine": "350 V8",
+  "transmission": "automatic",
+  "condition": "needs-work",
+  "titleStatus": null,
+  "details": "1964 K20 long-bed body on 80s Suburban frame, custom 4x4, lifted on off-road tires. 350 V8, rebuilt transmission, Cherry Bomb exhaust, 342K miles. Running condition unstated - seller calls it a project or cruiser. OBO. All-in ~$7,000-$7,500 vs Hagerty #4 Fair $10,600-$12,200; frame swap and unknown running condition are the discounts to verify with the seller.",
+  "link": "https://www.facebook.com/marketplace/item/1107723535623362",
+  "source": "facebook.com",
+  "year": 1964,
+  "price": 6000,
+  "miles": 342431,
+  "allInLow": 7000,
+  "allInHigh": 7500,
+  "hagertyLow": 10600,
+  "hagertyHigh": 12200,
+  "suggestedOffer": 5000,
+  "valueGap": 3100,
+  "obo": true,
+  "photo": null
  }
 ]
