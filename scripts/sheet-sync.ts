@@ -1,7 +1,7 @@
 // Pulls the listings Sheet (shared view-only by link) and writes the site's data files:
 //   data/listings.json, data/hunt.json, data/photos/<id>.<ext>
 // Run: node scripts/sheet-sync.ts   (Node 23.6+ runs TypeScript directly)
-import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 
 const SHEET_ID = process.env.SHEET_ID ?? "1WLEEG_8uLR5YPBC7nP0pcvOspro3V2Z9Y8aHLtxd3hQ";
 const TABS = { listings: 0, hunt: 1 } as const; // sheet gids
@@ -55,22 +55,39 @@ const str = (v?: string): string | null => (v ? v : null);
 const NUMERIC = ["year", "price", "miles", "allInLow", "allInHigh", "hagertyLow", "hagertyHigh", "suggestedOffer", "valueGap"];
 const TEXT = ["id", "postedAt", "model", "trim", "title", "location", "engine", "transmission", "condition", "titleStatus", "details", "link", "source"];
 
-/** Keeps an existing photo, or downloads one when the Sheet gives an https URL. Returns the site-relative path. */
-async function photoFor(id: string, url: string | undefined, have: Map<string, string>): Promise<string | null> {
-  if (have.has(id)) return `${PHOTOS}/${have.get(id)}`;
-  if (!url || !/^https:\/\//.test(url)) return null;
+/** Google Drive "view" links serve an HTML page; rewrite them to the direct-download endpoint. */
+function directUrl(url: string): string {
+  const id = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=)([\w-]+)/)?.[1];
+  return id ? `https://drive.usercontent.google.com/download?id=${id}&export=view` : url;
+}
+
+const warn = (msg: string) => console.warn(process.env.GITHUB_ACTIONS ? `::warning::${msg}` : `warning: ${msg}`);
+
+/**
+ * Downloads a listing's photo when it is new or its Sheet URL changed; otherwise keeps the file on disk.
+ * `sources` maps listing id -> the Sheet URL the current file came from. Returns the site-relative path.
+ */
+async function photoFor(id: string, url: string | undefined, have: Map<string, string>, sources: Record<string, string>): Promise<string | null> {
+  const kept = have.has(id) ? `${PHOTOS}/${have.get(id)}` : null;
+  if (!url || !/^https:\/\//.test(url)) return kept;
+  if (kept && sources[id] === url) return kept;
   try {
-    const res = await fetch(url);
-    if (!res.ok) return null;
+    const res = await fetch(directUrl(url), { redirect: "follow" });
     const ct = res.headers.get("content-type") ?? "";
-    if (!ct.startsWith("image/")) return null;
+    if (!res.ok || !ct.startsWith("image/")) {
+      warn(`Photo for ${id} not downloaded (HTTP ${res.status}, ${ct || "no type"}). If it is a Drive file, share it as "Anyone with the link".`);
+      return kept;
+    }
     const ext = ct.includes("png") ? "png" : ct.includes("webp") ? "webp" : "jpg";
     const file = `${id}.${ext}`;
+    if (have.has(id) && have.get(id) !== file) await rm(`${PHOTOS}/${have.get(id)}`, { force: true });
     await writeFile(`${PHOTOS}/${file}`, Buffer.from(await res.arrayBuffer()));
     have.set(id, file);
+    sources[id] = url;
     return `${PHOTOS}/${file}`;
-  } catch {
-    return null;
+  } catch (e) {
+    warn(`Photo for ${id} failed: ${(e as Error).message}`);
+    return kept;
   }
 }
 
@@ -83,7 +100,9 @@ async function writeIfChanged(path: string, value: unknown): Promise<boolean> {
 }
 
 await mkdir(PHOTOS, { recursive: true });
-const have = new Map((await readdir(PHOTOS)).map((f) => [f.replace(/\.[a-z]+$/i, ""), f]));
+const SOURCES = `${PHOTOS}/sources.json`;
+const have = new Map((await readdir(PHOTOS)).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)).map((f) => [f.replace(/\.[a-z]+$/i, ""), f]));
+const sources: Record<string, string> = JSON.parse(await readFile(SOURCES, "utf8").catch(() => "{}"));
 
 const [listingRows, huntRows] = await Promise.all([fetchTab(TABS.listings), fetchTab(TABS.hunt)]);
 
@@ -97,9 +116,13 @@ for (const r of listingRows) {
   if (out.valueGap == null && out.hagertyLow != null && out.allInHigh != null) {
     out.valueGap = (out.hagertyLow as number) - (out.allInHigh as number);
   }
-  out.photo = await photoFor(r.id, r.photoUrl ?? r.photo, have);
+  out.photo = await photoFor(r.id, r.photoUrl ?? r.photo, have, sources);
   listings.push(out);
 }
+
+// Drop photos of listings that left the Sheet.
+const live = new Set(listings.map((l) => l.id as string));
+for (const [id, file] of have) if (!live.has(id)) { await rm(`${PHOTOS}/${file}`, { force: true }); delete sources[id]; }
 
 const h = huntRows[0] ?? {};
 const hunt = {
@@ -112,5 +135,6 @@ const hunt = {
 const changed = [
   await writeIfChanged(`${DATA}/listings.json`, listings),
   await writeIfChanged(`${DATA}/hunt.json`, hunt),
+  await writeIfChanged(SOURCES, Object.fromEntries(Object.entries(sources).filter(([id]) => live.has(id)).sort())),
 ].some(Boolean);
 console.log(`${listings.length} listings from the Sheet; data ${changed ? "updated" : "unchanged"}.`);

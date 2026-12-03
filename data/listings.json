@@ -101,7 +101,7 @@
   "suggestedOffer": 5000,
   "valueGap": 3600,
   "obo": true,
-  "photo": null
+  "photo": "data/photos/1452307993207418.jpg"
  },
  {
   "id": "1107723535623362",
@@ -127,6 +127,6 @@
   "suggestedOffer": 5000,
   "valueGap": 3100,
   "obo": true,
-  "photo": null
+  "photo": "data/photos/1107723535623362.jpg"
  }
 ]
