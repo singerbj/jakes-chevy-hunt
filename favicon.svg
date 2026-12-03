@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0b0b0c"/>
+  <rect x="3" y="3" width="58" height="58" rx="11" fill="none" stroke="#ff6a1a" stroke-width="2.5" opacity=".35"/>
+  <!-- cab + bed of a '60s stepside-ish pickup -->
+  <path d="M7 40 V33 Q7 31 9 31 H22 L27 21 Q28 19 30.5 19 H38 Q40 19 40 21 V31 H55 Q57 31 57 33 V40 Q57 42 55 42 H9 Q7 42 7 40 Z" fill="#ff6a1a"/>
+  <path d="M30 22.5 H36.5 V30 H26.4 Z" fill="#27c2b4"/>
+  <rect x="7" y="34" width="4" height="3" rx="1" fill="#f4efe6"/>
+  <circle cx="17" cy="43" r="6.5" fill="#0b0b0c"/><circle cx="17" cy="43" r="4.2" fill="#f4efe6"/><circle cx="17" cy="43" r="1.6" fill="#0b0b0c"/>
+  <circle cx="47" cy="43" r="6.5" fill="#0b0b0c"/><circle cx="47" cy="43" r="4.2" fill="#f4efe6"/><circle cx="47" cy="43" r="1.6" fill="#0b0b0c"/>
+  <rect x="9" y="52" width="46" height="2.5" rx="1.2" fill="#2a2b2f"/>
+</svg>

@@ -6,6 +6,8 @@
 <title>Jake's Chevy Hunt</title>
 <meta name="description" content="A live board of classic Chevy trucks for sale, ranked by how far under fair value they land.">
 <meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -303,6 +305,17 @@ footer { margin-top:clamp(56px,8vw,96px); }
     $('ticker').replaceChildren(...reel.concat(reel).map((t) => mk('span', null, t)));
   }
 
+  // Shrink a label's font to fit maxW, then trim with an ellipsis if it still overflows.
+  function fitLabel(el, full, maxW, size) {
+    const min = 19;
+    while (el.getComputedTextLength() > maxW && size > min) { size -= 1; el.style.fontSize = size + 'px'; }
+    if (el.getComputedTextLength() > maxW) {
+      let t = full;
+      while (t.length > 1 && el.getComputedTextLength() > maxW) { t = t.slice(0, -1); el.textContent = t.trimEnd() + '…'; }
+      const tt = document.createElementNS('http://www.w3.org/2000/svg', 'title'); tt.textContent = full; el.append(tt);
+    }
+  }
+
   function renderLadder() {
     const fig = $('ladder');
     const rows = L.filter((r) => r.price != null && matches(r)).sort(sorters.gap);
@@ -328,7 +341,8 @@ footer { margin-top:clamp(56px,8vw,96px); }
     g.append('line').attr('x1', 0).attr('x2', W).attr('y1', rowH).attr('y2', rowH).style('stroke', 'var(--line)');
     g.append('text').attr('x', narrow ? m.l : m.l - 18).attr('y', narrow ? 20 : cy + 9).attr('text-anchor', narrow ? 'start' : 'end')
       .style('font-family', 'var(--disp)').style('font-weight', '900').style('font-size', narrow ? '22px' : '26px').style('text-transform', 'uppercase')
-      .style('fill', 'var(--ink)').text((d) => short(d));
+      .style('fill', 'var(--ink)').text((d) => short(d))
+      .each(function (d) { fitLabel(this, short(d), narrow ? W - 12 : labelW - 6, narrow ? 22 : 26); });
     g.filter((d) => d.hagertyLow != null).append('rect')
       .attr('x', (d) => x(d.hagertyLow)).attr('width', (d) => Math.max(8, x(d.hagertyHigh ?? d.hagertyLow) - x(d.hagertyLow)))
       .attr('y', cy - 16).attr('height', 32).style('fill', 'var(--tl)').style('opacity', 0.28);
@@ -419,6 +433,7 @@ footer { margin-top:clamp(56px,8vw,96px); }
       L = Array.isArray(listings) ? listings : []; H = hunt || {};
       L.slice().sort(sorters.gap).forEach((r, i) => rank.set(r.id, i + 1));
       renderHero(); renderTicker(); renderLadder(); renderCards();
+      if (document.fonts) document.fonts.ready.then(renderLadder);
     })
     .catch(() => {
       $('lede').textContent = 'The listings didn’t load. Try refreshing in a minute.';
