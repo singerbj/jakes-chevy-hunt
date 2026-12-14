@@ -127,7 +127,7 @@
   "suggestedOffer": 1200,
   "valueGap": 8300,
   "obo": true,
-  "photo": null
+  "photo": "data/photos/2.48649E_15.jpg"
  },
  {
   "id": "2611505126008734",
@@ -153,7 +153,7 @@
   "suggestedOffer": 2400,
   "valueGap": 5900,
   "obo": true,
-  "photo": null
+  "photo": "data/photos/2611505126008734.jpg"
  },
  {
   "id": "27531906323172771",
@@ -179,7 +179,7 @@
   "suggestedOffer": 2600,
   "valueGap": 5650,
   "obo": false,
-  "photo": null
+  "photo": "data/photos/27531906323172771.jpg"
  },
  {
   "id": "903014409485991",
@@ -205,7 +205,7 @@
   "suggestedOffer": 3800,
   "valueGap": 4400,
   "obo": false,
-  "photo": null
+  "photo": "data/photos/903014409485991.jpg"
  },
  {
   "id": "1715666976380963",
@@ -231,7 +231,7 @@
   "suggestedOffer": 4200,
   "valueGap": 5000,
   "obo": false,
-  "photo": null
+  "photo": "data/photos/1715666976380963.jpg"
  },
  {
   "id": "1.75629E+15",
@@ -257,7 +257,7 @@
   "suggestedOffer": 4300,
   "valueGap": 5700,
   "obo": false,
-  "photo": null
+  "photo": "data/photos/1.75629E_15.jpg"
  },
  {
   "id": "2476412992873731",
@@ -283,6 +283,6 @@
   "suggestedOffer": 5500,
   "valueGap": 2400,
   "obo": true,
-  "photo": null
+  "photo": "data/photos/2476412992873731.jpg"
  }
 ]

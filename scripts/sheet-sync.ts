@@ -61,13 +61,17 @@ function directUrl(url: string): string {
   return id ? `https://drive.usercontent.google.com/download?id=${id}&export=view` : url;
 }
 
+/** Listing ids become filenames; keep them to characters the site accepts (e.g. "2.48649E+15" -> "2.48649E_15"). */
+const fileKey = (id: string) => id.replace(/[^\w.-]/g, "_");
+
 const warn = (msg: string) => console.warn(process.env.GITHUB_ACTIONS ? `::warning::${msg}` : `warning: ${msg}`);
 
 /**
  * Downloads a listing's photo when it is new or its Sheet URL changed; otherwise keeps the file on disk.
  * `sources` maps listing id -> the Sheet URL the current file came from. Returns the site-relative path.
  */
-async function photoFor(id: string, url: string | undefined, have: Map<string, string>, sources: Record<string, string>): Promise<string | null> {
+async function photoFor(rowId: string, url: string | undefined, have: Map<string, string>, sources: Record<string, string>): Promise<string | null> {
+  const id = fileKey(rowId);
   const kept = have.has(id) ? `${PHOTOS}/${have.get(id)}` : null;
   if (!url || !/^https:\/\//.test(url)) return kept;
   if (kept && sources[id] === url) return kept;
@@ -121,7 +125,7 @@ for (const r of listingRows) {
 }
 
 // Drop photos of listings that left the Sheet.
-const live = new Set(listings.map((l) => l.id as string));
+const live = new Set(listings.map((l) => fileKey(l.id as string)));
 for (const [id, file] of have) if (!live.has(id)) { await rm(`${PHOTOS}/${file}`, { force: true }); delete sources[id]; }
 
 const h = huntRows[0] ?? {};
