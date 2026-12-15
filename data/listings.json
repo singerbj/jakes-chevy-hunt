@@ -104,7 +104,7 @@
   "photo": "data/photos/1452307993207418.jpg"
  },
  {
-  "id": "2.48649E+15",
+  "id": "2486486051861370",
   "postedAt": "2026-12-13T23:58:50Z",
   "model": "C10",
   "trim": null,
@@ -127,7 +127,7 @@
   "suggestedOffer": 1200,
   "valueGap": 8300,
   "obo": true,
-  "photo": "data/photos/2.48649E_15.jpg"
+  "photo": "data/photos/2486486051861370.jpg"
  },
  {
   "id": "2611505126008734",
@@ -234,7 +234,7 @@
   "photo": "data/photos/1715666976380963.jpg"
  },
  {
-  "id": "1.75629E+15",
+  "id": "1756286308752970",
   "postedAt": "2026-12-13T23:58:50Z",
   "model": "C20",
   "trim": "Long Bed",
@@ -257,7 +257,7 @@
   "suggestedOffer": 4300,
   "valueGap": 5700,
   "obo": false,
-  "photo": "data/photos/1.75629E_15.jpg"
+  "photo": "data/photos/1756286308752970.jpg"
  },
  {
   "id": "2476412992873731",
@@ -284,5 +284,83 @@
   "valueGap": 2400,
   "obo": true,
   "photo": "data/photos/2476412992873731.jpg"
+ },
+ {
+  "id": "3853014608182837",
+  "postedAt": "2026-12-14T16:01:55Z",
+  "model": "C20",
+  "trim": null,
+  "title": "1966 Chevrolet C20 — $2,500 — Payson, UT",
+  "location": "Payson, UT",
+  "engine": null,
+  "transmission": "automatic",
+  "condition": "needs-work",
+  "titleStatus": "Title missing",
+  "details": "Year unconfirmed — title/year field say 1966, description says 1962; verify with seller. Bill of sale only (no title), running condition and engine not stated, 69,999 mi shown, automatic, orange/blue. Seller Israel Arredondo, 1-yr account. Listed Sep 2, 2026. ~55 mi south of SLC. Asking $2,500 ('give me an offer'); all-in $3,500-$4,000 vs Hagerty #4 Fair $10,600 — project-priced, verify it is not parts-only/rust before pursuing.",
+  "link": "https://www.facebook.com/marketplace/item/3853014608182837",
+  "source": "facebook.com",
+  "year": 1966,
+  "price": 2500,
+  "miles": 69999,
+  "allInLow": 3500,
+  "allInHigh": 4000,
+  "hagertyLow": 10600,
+  "hagertyHigh": 10600,
+  "suggestedOffer": 2000,
+  "valueGap": 6600,
+  "obo": true,
+  "photo": "data/photos/3853014608182837.jpg"
+ },
+ {
+  "id": "28593230643660470",
+  "postedAt": "2026-12-15T00:03:36Z",
+  "model": "C/K pickup (listed '1500', claimed original 4x4)",
+  "trim": "Short Bed",
+  "title": "1963 Chevrolet C/K Short Bed — $5,000 — Grand Junction, CO",
+  "location": "Grand Junction, CO",
+  "engine": "350 V8 (seller believes)",
+  "transmission": "automatic",
+  "condition": "needs-work",
+  "titleStatus": null,
+  "details": "Short bed, claimed original 4x4, 350 (seller believes), automatic, 43,220 mi shown, brown/grey. Rust issues and needs repairs; last owner said it did run — current running condition unconfirmed, title status unstated, verify both. Seller Johnny Sawyer, 5-yr, 5.0 (6). Listed Oct 15, 2026; price negotiable. ~290 mi from SLC (Grand Junction) — just past the 4-hour ring. All-in $6,200-$6,700 vs Hagerty #4 Fair $10,600 — project-priced short bed, verify rust severity before pursuing.",
+  "link": "https://www.facebook.com/marketplace/item/28593230643660470",
+  "source": "facebook.com",
+  "year": 1963,
+  "price": 5000,
+  "miles": 43220,
+  "allInLow": 6200,
+  "allInHigh": 6700,
+  "hagertyLow": 10600,
+  "hagertyHigh": 10600,
+  "suggestedOffer": 4200,
+  "valueGap": 3900,
+  "obo": true,
+  "photo": "data/photos/28593230643660470.jpg"
+ },
+ {
+  "id": "1084208251090392",
+  "postedAt": "2026-12-15T08:03:22Z",
+  "model": "C10",
+  "trim": "Long Bed",
+  "title": "1964 Chevrolet C10 Long Bed — $7,000 — Cortez, CO",
+  "location": "Cortez, CO",
+  "engine": "292 inline-6",
+  "transmission": "3-speed manual (column)",
+  "condition": "runs",
+  "titleStatus": null,
+  "details": "Running and driving 292 inline-6 / 3-on-the-column long bed, new tires and battery; rust in fenders and rocker panels, mileage and title status unstated. Listed Sep 27, 2026, seller Wyatt Yoakum (6-yr account); Cortez is ~300+ mi from SLC, past the 250-mi ring — all-in $8,200–$8,700 with transport vs Hagerty #4 Fair $10,600.",
+  "link": "https://www.facebook.com/marketplace/item/1084208251090392",
+  "source": "facebook.com",
+  "year": 1964,
+  "price": 7000,
+  "miles": null,
+  "allInLow": 8200,
+  "allInHigh": 8700,
+  "hagertyLow": 10600,
+  "hagertyHigh": 10600,
+  "suggestedOffer": 6200,
+  "valueGap": 1900,
+  "obo": false,
+  "photo": "data/photos/1084208251090392.jpg"
  }
 ]
