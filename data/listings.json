@@ -362,5 +362,31 @@
   "valueGap": 1900,
   "obo": false,
   "photo": "data/photos/1084208251090392.jpg"
+ },
+ {
+  "id": "1045536875285481",
+  "postedAt": "2026-12-18T00:04:24Z",
+  "model": "C10",
+  "trim": "Short Bed",
+  "title": "1960 Chevrolet C10 Short Bed — $4,000 — Grand Junction, CO",
+  "location": "Grand Junction, CO",
+  "engine": "350 small block",
+  "transmission": "4-speed manual",
+  "condition": "runs",
+  "titleStatus": null,
+  "details": "Short bed, 350 small block (4-bolt main), 4-speed Muncie, bucket seats, stock brakes. Runs and drives good, lights/brake lights work; blinker switch still needs installing. 500K mi shown (likely placeholder — verify), title status and rust unstated — verify both. Seller Marvin March, 16-yr, 4.9 (8). Listed Dec 17, 2026. ~290 mi from SLC (Grand Junction) — just past the 4-hour ring. All-in $5,200-$5,700 vs Hagerty #4 Fair $10,600 — running short bed well below market.",
+  "link": "https://www.facebook.com/marketplace/item/1045536875285481",
+  "source": "facebook.com",
+  "year": 1960,
+  "price": 4000,
+  "miles": 500000,
+  "allInLow": 5200,
+  "allInHigh": 5700,
+  "hagertyLow": 10600,
+  "hagertyHigh": 10600,
+  "suggestedOffer": 3400,
+  "valueGap": 4900,
+  "obo": true,
+  "photo": "data/photos/1045536875285481.jpg"
  }
 ]
