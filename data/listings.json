@@ -414,5 +414,31 @@
   "valueGap": 4101,
   "obo": false,
   "photo": "data/photos/1645670956758285.jpg"
+ },
+ {
+  "id": "1118426926667078",
+  "postedAt": "2026-12-19T16:03:55Z",
+  "model": "K10 (listed '1500')",
+  "trim": "Long Bed",
+  "title": "1967 Chevrolet K10 Long Bed — $3,500 — Nephi, UT",
+  "location": "Nephi, UT",
+  "engine": "V8 (size unstated)",
+  "transmission": "4-speed manual",
+  "condition": "needs-work",
+  "titleStatus": null,
+  "details": "1/2-ton 4x4, V8, 4-speed manual; sparse listing — running condition and rust extent unstated, photo shows a weathered orange project sitting in weeds with surface rust and dents; clean title per listing details, shown mileage looks like a placeholder. Long-listed since Oct 2025, so confirm availability; all-in ~$4,500-5,000 vs Hagerty #4 Fair $10,600.",
+  "link": "https://www.facebook.com/marketplace/item/1118426926667078",
+  "source": "facebook.com",
+  "year": 1967,
+  "price": 3500,
+  "miles": null,
+  "allInLow": 4500,
+  "allInHigh": 5000,
+  "hagertyLow": 10600,
+  "hagertyHigh": 10600,
+  "suggestedOffer": 3000,
+  "valueGap": 5600,
+  "obo": false,
+  "photo": "data/photos/1118426926667078.jpg"
  }
 ]
