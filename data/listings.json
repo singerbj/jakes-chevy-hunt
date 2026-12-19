@@ -388,5 +388,31 @@
   "valueGap": 4900,
   "obo": true,
   "photo": "data/photos/1045536875285481.jpg"
+ },
+ {
+  "id": "1645670956758285",
+  "postedAt": "2026-12-19T08:03:18Z",
+  "model": "C20",
+  "trim": "Long Bed",
+  "title": "1964 Chevrolet C20 Long Bed — $4,999 — Willard, UT",
+  "location": "Willard, UT",
+  "engine": null,
+  "transmission": "automatic",
+  "condition": "runs",
+  "titleStatus": null,
+  "details": "89,632 mi, automatic; seller says runs and drives great, long bed with nice patina, will come on stock wheels (not pictured wheels). Engine and title status unstated — verify; all-in ~$6,000–6,500 vs Hagerty #4 Fair $10,600.",
+  "link": "https://www.facebook.com/marketplace/item/1645670956758285",
+  "source": "facebook.com",
+  "year": 1964,
+  "price": 4999,
+  "miles": 89632,
+  "allInLow": 5999,
+  "allInHigh": 6499,
+  "hagertyLow": 10600,
+  "hagertyHigh": 10600,
+  "suggestedOffer": 4400,
+  "valueGap": 4101,
+  "obo": false,
+  "photo": "data/photos/1645670956758285.jpg"
  }
 ]
