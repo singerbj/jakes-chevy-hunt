@@ -466,31 +466,5 @@
   "valueGap": 6400,
   "obo": false,
   "photo": "data/photos/2531611600695460.jpg"
- },
- {
-  "id": "1210114475037556",
-  "postedAt": "2026-12-31T00:02:45Z",
-  "model": "C10",
-  "trim": "Long Bed",
-  "title": "1965 Chevrolet C10 Long Bed — $3,500 — Bountiful, UT",
-  "location": "Bountiful, UT",
-  "engine": null,
-  "transmission": "automatic",
-  "condition": "needs-work",
-  "titleStatus": null,
-  "details": "168,500 mi shown, automatic, engine/running/title unstated — sparse listing says $4,000 with extra parts and seller will listen to offers; photo shows a complete, straight white long bed with minor surface rust spots and intact glass/chrome. All-in ~$4,500–5,000 after SLC-metro transport vs Hagerty #4 Fair $10,600 (short-bed anchor; long beds worth less) — verify it runs and title before pursuing. Seller Doug MacMillan, 5-yr account, no ratings shown.",
-  "link": "https://www.facebook.com/marketplace/item/1210114475037556",
-  "source": "facebook.com",
-  "year": 1965,
-  "price": 3500,
-  "miles": 168500,
-  "allInLow": 4500,
-  "allInHigh": 5000,
-  "hagertyLow": 10600,
-  "hagertyHigh": 10600,
-  "suggestedOffer": 3000,
-  "valueGap": 5600,
-  "obo": true,
-  "photo": "data/photos/1210114475037556.jpg"
  }
 ]
